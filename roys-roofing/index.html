@@ -1,0 +1,550 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roy's Roofing LLC | 4.7★ Rated Roofing in Meridian &amp; the Treasure Valley</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --navy: #0f2540;
+      --navy-deep: #09182b;
+      --gold: #d98a16;
+      --gold-hover: #b8710b;
+      --gold-soft: #fef5e7;
+      --ink: #102033;
+      --muted: #4b5d73;
+      --border: #dde4ee;
+      --radius: 14px;
+      --shadow: 0 12px 30px rgba(15, 37, 64, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.62;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 37, 64, 0.97);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--gold);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.05rem;
+    }
+    .brand-title { font-weight: 800; font-size: 1.08rem; display: block; }
+    .brand-sub { font-size: 0.74rem; color: #cbd5e1; display: block; }
+    nav { display: flex; gap: 24px; font-size: 0.92rem; color: #cbd5e1; }
+    nav a:hover { color: #fff; }
+    .nav-actions { display: flex; align-items: center; gap: 14px; }
+    .phone-link { font-weight: 700; font-size: 0.92rem; color: #fff; white-space: nowrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: none;
+      transition: background 0.16s ease, transform 0.14s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--gold);
+      color: #fff;
+      box-shadow: 0 5px 16px rgba(217, 138, 22, 0.35);
+    }
+    .btn-primary:hover { background: var(--gold-hover); }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.18); }
+
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(circle at 80% 15%, rgba(217, 138, 22, 0.22), transparent 44%),
+        linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
+      color: #fff;
+      padding: 82px 0 74px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(217, 138, 22, 0.18);
+      border: 1px solid rgba(217, 138, 22, 0.45);
+      color: #fde68a;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      line-height: 1.13;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+    .hero p {
+      color: #cbd5e1;
+      font-size: 1.06rem;
+      max-width: 560px;
+      margin-bottom: 28px;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; }
+
+    .score-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .big-score {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .big-score strong { font-size: 2.8rem; line-height: 1; color: #fff; }
+    .stars { color: #fbbf24; font-size: 1.15rem; letter-spacing: 2px; }
+    .score-sub { color: #cbd5e1; font-size: 0.9rem; margin-bottom: 18px; }
+    .highlights {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 16px;
+    }
+    .highlights li { display: flex; align-items: center; gap: 10px; color: #e2e8f0; }
+    .check { color: #fbbf24; font-weight: 900; }
+
+    /* Sections */
+    section { padding: 72px 0; }
+    .section-head { max-width: 640px; margin-bottom: 36px; }
+    .section-tag {
+      color: var(--gold-hover);
+      font-weight: 800;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .section-head p { color: var(--muted); }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+    .service-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--gold-soft);
+      color: var(--gold-hover);
+      display: grid;
+      place-items: center;
+      margin-bottom: 15px;
+    }
+    .service-card h3 { font-size: 1.06rem; color: var(--navy); margin-bottom: 8px; }
+    .service-card p { font-size: 0.91rem; color: var(--muted); }
+
+    /* Reviews */
+    .reviews-section {
+      background: #fff;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+    .review-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .review-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .review-stars { color: #d98a16; letter-spacing: 1px; font-size: 0.95rem; }
+    .review-quote {
+      font-size: 0.95rem;
+      color: var(--ink);
+      font-style: italic;
+    }
+    .review-source {
+      margin-top: auto;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    /* CTA Band */
+    .cta-band {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 16px;
+      padding: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .cta-band h2 { font-size: 1.75rem; margin-bottom: 8px; }
+    .cta-band p { color: #cbd5e1; max-width: 560px; }
+
+    /* Footer */
+    footer {
+      background: var(--navy-deep);
+      color: #94a3b8;
+      padding: 42px 0 28px;
+      font-size: 0.88rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 18px;
+    }
+    footer h4 { color: #fff; margin-bottom: 8px; }
+    .demo-note { text-align: center; font-size: 0.78rem; color: #64748b; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 24, 43, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 520px;
+      border-radius: 16px;
+      padding: 28px;
+      position: relative;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: #f1f5f9;
+      font-size: 1.15rem;
+    }
+    .modal h3 { color: var(--navy); font-size: 1.38rem; margin-bottom: 6px; }
+    .modal .sub { font-size: 0.9rem; color: var(--muted); margin-bottom: 18px; }
+    .form-grid { display: grid; gap: 14px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--navy); margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .success-box {
+      display: none;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      padding: 18px;
+      color: #166534;
+    }
+    .success-box.show { display: block; }
+
+    @media (max-width: 900px) {
+      nav { display: none; }
+      .hero-grid, .services-grid, .reviews-grid, .footer-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .phone-link { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+      .cta-band { padding: 28px; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">
+        <span class="brand-badge" aria-hidden="true">R</span>
+        <span>
+          <span class="brand-title">Roy's Roofing LLC</span>
+          <span class="brand-sub">Est. 2006 • BBB Accredited A+</span>
+        </span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#reviews">Google Reviews</a>
+        <a href="#service-area">Service Area</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="phone-link" href="tel:2085738065">(208) 573-8065</a>
+        <button class="btn btn-primary" data-open-modal>Get an Estimate</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="rating-pill">★ 4.7 on Google (17 Reviews) • 20 Years in Business</span>
+          <h1>Honest, Fast &amp; Dependable Roofing Across Meridian and the Treasure Valley</h1>
+          <p>
+            Since 2006, Roy Angeles and his crew have protected homes, barns, and patios across Ada and Canyon Counties with straightforward pricing, photo-documented repairs, and BBB Accredited A+ service.
+          </p>
+          <div class="hero-cta">
+            <button class="btn btn-primary" data-open-modal>Get an Estimate</button>
+            <a class="btn btn-outline" href="tel:2085738065">Call (208) 573-8065</a>
+          </div>
+        </div>
+
+        <aside class="score-card" aria-label="Customer Rating Summary">
+          <div class="big-score">
+            <strong>4.7</strong>
+            <span class="stars" aria-label="4.7 out of 5 stars">★★★★★</span>
+          </div>
+          <p class="score-sub">Based on 17 verified Google reviews</p>
+          <ul class="highlights">
+            <li><span class="check">✓</span> BBB Accredited A+ Rating (Since 2020)</li>
+            <li><span class="check">✓</span> 20 Years Serving Treasure Valley Homeowners</li>
+            <li><span class="check">✓</span> Active Meridian &amp; Ada County Permit History</li>
+            <li><span class="check">✓</span> Military Discounts Available</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-tag">Our Services</div>
+          <h2>Complete Residential Roofing, Repairs &amp; Maintenance</h2>
+          <p>From quick vent-leak repairs to full tear-offs and barn roofs, Roy's Roofing LLC uses quality materials and stands behind every job.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+            </div>
+            <h3>Asphalt Shingle Tear-Offs &amp; Replacements</h3>
+            <p>Complete tear-offs, upgraded waterproof underlayment, and architectural shingle installations completed cleanly and on budget.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Rubberized Membrane Shingles</h3>
+            <p>Durable rubberized membrane shingle installations for enhanced weather protection and long-lasting performance.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <h3>Fast Leak &amp; Vent Repairs</h3>
+            <p>Prompt leak inspections, vent replacements, and before-and-after photo documentation so you see exactly what was fixed.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M12 3v5"/></svg>
+            </div>
+            <h3>New Roof Installations</h3>
+            <p>Dependable new-construction roofing for residential homes across Ada, Canyon, and Valley Counties.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12l10-7 10 7"/><path d="M4 11v9h16v-9"/></svg>
+            </div>
+            <h3>Barn &amp; Patio Cover Roofing</h3>
+            <p>Efficient, clean roofing replacements for barns, outbuildings, and patio covers — often completed in a single day.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            </div>
+            <h3>Gutter Cleaning &amp; Maintenance</h3>
+            <p>Routine gutter clearing and preventive roof checkups to keep runoff flowing properly year-round.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" class="reviews-section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-tag">Verified Google Reviews</div>
+          <h2>4.7 Stars Across 17 Local Reviews</h2>
+          <p>Real feedback from Treasure Valley homeowners who hired Roy and his crew.</p>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-top">
+              <span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span>
+              <span>Google Review</span>
+            </div>
+            <p class="review-quote">"The best in the entire state of Idaho... Roy the owner and his crew take pride in their work... Highly recommended... Honesty is their policy! Integrity is their way 🙏🏽"</p>
+            <div class="review-source">Verified 5-Star Google Reviewer</div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-top">
+              <span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span>
+              <span>Google Review</span>
+            </div>
+            <p class="review-quote">"I contacted Roy regarding a leak coming from the area of a bathroom fan vent. He promptly arrived as scheduled, inspected the roof, identified the problem as an inappropriate vent that allowed seepage, had the correct vent with him, and replaced the vent, documenting the old and new with photographs. All done and dusted less than 24 hours from my original call. Roy was very nice and knowledgeable. I would absolutely call him again with any roof-related issues."</p>
+            <div class="review-source">Verified 5-Star Google Reviewer</div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-top">
+              <span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span>
+              <span>Google Review</span>
+            </div>
+            <p class="review-quote">"We had a great experience working with Roy. He put a lovely new roof on our old barn and it looks like a million bucks now. Roy was so easy to work with on this project. He was prompt &amp; his guys got it all done in about 7 hours. The whole process was less than a week. Bonus that he gave us a military discount on the final bill. Highly recommend. All the stars."</p>
+            <div class="review-source">Verified 5-Star Google Reviewer</div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-top">
+              <span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span>
+              <span>Google Review</span>
+            </div>
+            <p class="review-quote">"Roy was awesome to work with. I needed my roof done asap and he was able to quickly, efficiently and in budget get my roof done. He swapped out the old galvanized vents and offered me the best options available. He noticed the water proof layer needed a better material and took the time to order the best products. I highly recommend this company as Roy is honest and trustworthy."</p>
+            <div class="review-source">Verified 5-Star Google Reviewer</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="service-area">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Need a Fast, Honest Roof Estimate?</h2>
+            <p>Serving Meridian (83642), Caldwell, Boise, Nampa, Ada County, Canyon County, and Valley County within a 100-mile radius.</p>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <button class="btn btn-primary" data-open-modal>Get an Estimate</button>
+            <a class="btn btn-outline" href="mailto:royroofing@hotmail.com">Email royroofing@hotmail.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Roy's Roofing LLC</h4>
+          <p>Owner: Roy Angeles • Serving Idaho Since January 1, 2006</p>
+          <p>BBB Accredited A+ Rating • 4.7★ Google Rating (17 Reviews)</p>
+        </div>
+        <div>
+          <h4>Location &amp; Coverage</h4>
