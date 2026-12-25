@@ -1,0 +1,603 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kimball Roofing | New Home Roofing, Remodels &amp; Roof Sealing — Boise &amp; Meridian, ID</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --pine: #1b3b2b;
+      --pine-dark: #12291e;
+      --cedar: #c2592b;
+      --cedar-hover: #9e431c;
+      --cedar-soft: #f9ebe4;
+      --ink: #1c2420;
+      --muted: #526058;
+      --border: #e5e0d8;
+      --radius: 14px;
+      --shadow: 0 12px 30px rgba(27, 59, 43, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+    }
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.2;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 248, 245, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--pine);
+      display: grid;
+      place-items: center;
+      color: #fff;
+    }
+    .brand-name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--pine);
+      display: block;
+    }
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: block;
+    }
+    nav {
+      display: flex;
+      gap: 26px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    nav a:hover { color: var(--pine); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .phone-link {
+      font-weight: 700;
+      color: var(--pine);
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: none;
+      transition: background 0.16s ease, transform 0.15s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--cedar);
+      color: #fff;
+      box-shadow: 0 5px 16px rgba(194, 89, 43, 0.28);
+    }
+    .btn-primary:hover { background: var(--cedar-hover); }
+    .btn-secondary {
+      background: #fff;
+      color: var(--pine);
+      border: 1px solid #cbd5cf;
+    }
+    .btn-secondary:hover { background: #f1efe9; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--pine-dark) 0%, var(--pine) 100%);
+      color: #fff;
+      padding: 84px 0 78px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 42px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f3d5c5;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(2.15rem, 4vw, 3.2rem);
+      margin-bottom: 18px;
+    }
+    .hero p {
+      color: #d7e3dc;
+      font-size: 1.05rem;
+      max-width: 550px;
+      margin-bottom: 28px;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; }
+    .owner-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .owner-card h2 {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #f3d5c5;
+      margin-bottom: 14px;
+    }
+    .stat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .stat-box {
+      background: rgba(0, 0, 0, 0.2);
+      padding: 14px;
+      border-radius: 10px;
+    }
+    .stat-box strong { display: block; font-size: 1.35rem; color: #fff; }
+    .stat-box span { font-size: 0.8rem; color: #cbd8d0; }
+    .owner-note {
+      font-size: 0.88rem;
+      color: #d7e3dc;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 14px;
+    }
+
+    /* Sections */
+    section { padding: 72px 0; }
+    .section-head { max-width: 620px; margin-bottom: 36px; }
+    .kicker {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cedar);
+      margin-bottom: 8px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+      color: var(--pine);
+      margin-bottom: 10px;
+    }
+    .section-head p { color: var(--muted); }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 4px 14px rgba(27, 59, 43, 0.04);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+    .service-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--cedar-soft);
+      color: var(--cedar);
+      margin-bottom: 16px;
+    }
+    .service-card h3 { font-size: 1.2rem; color: var(--pine); margin-bottom: 8px; }
+    .service-card p { font-size: 0.94rem; color: var(--muted); }
+
+    /* Credentials / Why Kimball */
+    .trust-band {
+      background: #fff;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .trust-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .trust-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .trust-card h3 { font-size: 1.12rem; color: var(--pine); margin-bottom: 8px; }
+    .trust-card p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Service Area Chips */
+    .area-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .chip {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--pine);
+    }
+
+    /* CTA Box */
+    .cta-box {
+      background: var(--pine);
+      color: #fff;
+      border-radius: 18px;
+      padding: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .cta-box h2 { font-size: 1.85rem; margin-bottom: 8px; }
+    .cta-box p { color: #d7e3dc; max-width: 540px; }
+
+    /* Footer */
+    footer {
+      background: var(--pine-dark);
+      color: #b7c8bf;
+      padding: 42px 0 28px;
+      font-size: 0.88rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 18px;
+    }
+    footer h4 { color: #fff; margin-bottom: 8px; }
+    .demo-note { text-align: center; font-size: 0.78rem; color: #839a8e; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 41, 30, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 500px;
+      border-radius: 16px;
+      padding: 28px;
+      position: relative;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: #f1efe9;
+      font-size: 1.15rem;
+    }
+    .modal h3 { color: var(--pine); font-size: 1.4rem; margin-bottom: 6px; }
+    .modal .sub { font-size: 0.9rem; color: var(--muted); margin-bottom: 18px; }
+    .form-grid { display: grid; gap: 14px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--pine); margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d5cfc5;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .success-box {
+      display: none;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      padding: 18px;
+      color: #166534;
+    }
+    .success-box.show { display: block; }
+
+    @media (max-width: 900px) {
+      nav { display: none; }
+      .hero-grid, .services-grid, .trust-cards, .footer-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .phone-link { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+      .cta-box { padding: 28px; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12l9-8 9 8" />
+            <path d="M5 10v10h14V10" />
+          </svg>
+        </span>
+        <span>
+          <span class="brand-name">Kimball Roofing</span>
+          <span class="brand-sub">Boise &amp; Meridian • Est. 2014</span>
+        </span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#credentials">Why Kimball</a>
+        <a href="#service-area">Service Area</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="phone-link" href="tel:2088696294">(208) 869-6294</a>
+        <button class="btn btn-primary" data-open-modal>Get an Estimate</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">BBB A+ Rated • Owner-Operated Since 2014</span>
+          <h1>Honest Residential Roofing &amp; Roof Preservation for Treasure Valley Homes</h1>
+          <p>
+            Led directly by owner Jon M. Kimball for over 12 years, Kimball Roofing delivers dependable installations for new homes and remodels alongside protective roof power washing and sealing across Boise, Meridian, and Ada &amp; Canyon Counties.
+          </p>
+          <div class="hero-cta">
+            <button class="btn btn-primary" data-open-modal>Get an Estimate</button>
+            <a class="btn btn-secondary" href="tel:2088696294">Call (208) 869-6294</a>
+          </div>
+        </div>
+
+        <aside class="owner-card" aria-label="Verified Business Standing">
+          <h2>Verified Business Standing</h2>
+          <div class="stat-row">
+            <div class="stat-box">
+              <strong>A+</strong>
+              <span>BBB Rating (0 Complaints)</span>
+            </div>
+            <div class="stat-box">
+              <strong>12+ Yrs</strong>
+              <span>Established July 2014</span>
+            </div>
+            <div class="stat-box">
+              <strong>0</strong>
+              <span>OSHA Violations</span>
+            </div>
+            <div class="stat-box">
+              <strong>Direct</strong>
+              <span>Owner-Operated Service</span>
+            </div>
+          </div>
+          <p class="owner-note">
+            When you call Kimball Roofing, you speak directly with Jon Kimball — no call centers, no subcontractors you have never met.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Our Services</div>
+          <h2>Specialized Residential Roofing &amp; Roof Care</h2>
+          <p>Whether you are building a new home, remodeling an existing property, or extending the lifespan of your current roof, we focus on clean, durable workmanship.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+            </div>
+            <h3>New Home Roof Installations</h3>
+            <p>Complete roofing installations for new residential construction across Boise, Meridian, Kuna, and Eagle — built cleanly on schedule and to local code.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <h3>Remodel &amp; Addition Roofing</h3>
+            <p>Seamless roof tie-ins, structural transitions, and full residential replacements designed to match your home's remodel cleanly and prevent future leaks.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            </div>
+            <h3>Roof Power Washing</h3>
+            <p>Thorough, controlled cleaning that clears away weather buildup, grime, and debris so your roof stays clean and ready for protective treatment.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Protective Roof Sealing</h3>
+            <p>Targeted sealing applications for existing roofs to reinforce weather resistance, help prevent premature aging, and protect your home through Idaho seasons.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="credentials" class="trust-band">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Why Homeowners Choose Kimball</div>
+          <h2>A Clean Record Built Over a Decade</h2>
+          <p>Verified public standing with the Better Business Bureau and federal safety records.</p>
+        </div>
+        <div class="trust-cards">
+          <div class="trust-card">
+            <h3>BBB A+ Rating</h3>
+            <p>Kimball Roofing has held a Better Business Bureau file since 2016 with an A+ rating and zero customer complaints over the last 3 years.</p>
+          </div>
+          <div class="trust-card">
+            <h3>12+ Years in the Treasure Valley</h3>
+            <p>Established in July 2014 right here in Southwest Boise, minutes from South Meridian (83642), with deep familiarity with local homes and weather.</p>
+          </div>
+          <div class="trust-card">
+            <h3>Zero OSHA Violations</h3>
+            <p>Clean safety record with zero OSHA violations and direct hands-on oversight by owner Jon M. Kimball on every residential project.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="service-area">
+      <div class="container">
+        <div class="section-head" style="margin-bottom:24px;">
+          <div class="kicker">Where We Work</div>
+          <h2>Serving Meridian, Boise &amp; Surrounding Communities</h2>
+          <p>Based at 4446 S Chaps Ave in Southwest Boise (83709), just minutes from Meridian (83642).</p>
+          <div class="area-chips">
+            <span class="chip">Meridian (83642)</span>
+            <span class="chip">Boise (83709)</span>
+            <span class="chip">Kuna</span>
+            <span class="chip">Eagle</span>
+            <span class="chip">Nampa</span>
+            <span class="chip">Star</span>
+            <span class="chip">Garden City</span>
+            <span class="chip">Ada &amp; Canyon Counties</span>
+          </div>
+        </div>
+
+        <div class="cta-box" style="margin-top:36px;">
+          <div>
+            <h2>Ready for a Straightforward Roof Estimate?</h2>
+            <p>Reach out today to schedule an evaluation for your new build, remodel, or roof washing &amp; sealing project.</p>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <button class="btn btn-primary" data-open-modal>Get an Estimate</button>
+            <a class="btn btn-secondary" href="mailto:jon150r122@gmail.com">Email Jon Directly</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Kimball Roofing</h4>
+          <p>Owner: Jon M. Kimball • Established July 25, 2014</p>
+          <p>New Home Roofing • Remodels • Roof Power Washing &amp; Sealing</p>
+        </div>
+        <div>
+          <h4>Address</h4>
+          <p>4446 S Chaps Ave</p>
+          <p>Boise, ID 83709</p>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p>Phone: <a href="tel:2088696294" style="color:#fff;">(208) 869-6294</a></p>
+          <p>Email: <a href="mailto:jon150r122@gmail.com" style="color:#fff;">jon150r122@gmail.com</a></p>
+        </div>
+      </div>
+      <p class="demo-note">Concept Demo Website built for Kimball Roofing (Boise / Meridian, ID) using publicly verified BBB &amp; contractor directory details.</p>
+    </div>
+  </footer>
+
+  <!-- Estimate Modal -->
+  <div class="modal-backdrop" id="estimateModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button class="modal-close" id="closeModal" aria-label="Close modal">&times;</button>
+      <h3 id="modalTitle">Request Your Free Estimate</h3>
+      <p class="sub">Share a few details about your roof and Jon will follow up with you directly.</p>
+
+      <form id="estimateForm" class="form-grid">
+        <div class="form-row">
+          <div>
+            <label for="name">Your Name</label>
+            <input id="name" type="text" required placeholder="Jordan Taylor" />
+          </div>
+          <div>
+            <label for="phone">Phone Number</label>
+            <input id="phone" type="tel" required placeholder="(208) 555-0148" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="email">Email</label>
+            <input 
