@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meridian Roofing &amp; Exteriors | Roofing, Gutters, Siding &amp; Windows — Meridian, ID</title>
+<meta name="description" content="Concept demo website for Meridian Roofing &amp; Exteriors. Call (208) 505-4449 for an estimate.">
+<style>
+:root{--accent:#1e40af;--accent-hover:#1e3a8a;--accent-soft:#dbeafe;--dark:#0f172a;--dark2:#1e293b;--bg:#f8fafc;--surface:#fff;--ink:#17202b;--muted:#475569;--border:#e2e8f0;--radius:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip-link{position:absolute;left:-9999px;top:0;background:#fff;color:var(--ink);padding:10px 16px;z-index:200;font-weight:700}
+.skip-link:focus{left:12px;top:12px}
+.container{width:100%;max-width:1120px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:50;background:var(--dark);color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;min-height:74px;gap:16px;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.02em;text-decoration:none}
+.brand-mark{width:36px;height:36px;border-radius:8px;background:var(--accent);display:grid;place-items:center;flex-shrink:0}
+.brand-sub{display:block;font-size:.72rem;font-weight:500;color:#e5e7eb;letter-spacing:.05em;text-transform:uppercase}
+nav{display:flex;gap:24px;font-size:.92rem}
+nav a{color:#e5e7eb;text-decoration:none}
+nav a:hover{color:#fff;text-decoration:underline}
+.nav-actions{display:flex;align-items:center;gap:14px}
+.phone-link{font-weight:700;white-space:nowrap;text-decoration:none}
+.phone-link:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;border-radius:8px;font-weight:700;font-size:.95rem;border:2px solid transparent;text-decoration:none;min-height:44px}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-outline-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn-outline-light:hover{background:rgba(255,255,255,.14)}
+.hero{background:linear-gradient(135deg,var(--dark) 0%,var(--dark2) 100%);color:#fff;padding:72px 0 64px}
+.hero-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:44px;align-items:center}
+.eyebrow{display:inline-block;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-size:clamp(2rem,4vw,3.1rem);line-height:1.12;margin-bottom:18px}
+.hero p{font-size:1.08rem;color:#e5e7eb;max-width:560px;margin-bottom:26px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px}
+.hero-proof{margin-top:18px;font-size:.92rem;color:#e5e7eb}
+.hero-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);border-radius:var(--radius);padding:26px}
+.hero-card h2{font-size:1rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px}
+.credential-list{list-style:none;display:grid;gap:12px}
+.credential-list li{display:flex;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.16);font-size:.92rem}
+.credential-list li:last-child{border-bottom:none;padding-bottom:0}
+.cred-label{color:#d1d5db}
+.cred-val{font-weight:700;text-align:right}
+.trust-strip{background:var(--surface);border-bottom:1px solid var(--border);padding:22px 0}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;text-align:center}
+.trust-item strong{display:block;font-size:1.2rem}
+.trust-item span{font-size:.84rem;color:var(--muted)}
+section{padding:64px 0}
+.section-head{max-width:680px;margin-bottom:32px}
+.section-tag{color:var(--accent);font-weight:700;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.section-head h2{font-size:clamp(1.6rem,2.8vw,2.2rem);margin-bottom:10px}
+.section-head p{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cards.two{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:1.05rem}
+.card p{font-size:.93rem;color:var(--muted)}
+.badge{display:inline-block;align-self:flex-start;font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--ink)}
+.card-meta{margin-top:auto;padding-top:12px;border-top:1px solid var(--border);font-size:.83rem;color:var(--muted);font-weight:600}
+.alt{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;list-style:none}
+.steps li{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+.step-num{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;margin-bottom:12px}
+.steps p{font-size:.93rem;color:var(--muted)}
+.area-list{list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+.area-list li{background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:8px 16px;font-weight:600;font-size:.92rem}
+.cta-band{background:var(--dark);color:#fff;border-radius:16px;padding:42px;display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap}
+.cta-band h2{font-size:1.7rem;margin-bottom:8px}
+.cta-band p{color:#e5e7eb;max-width:560px}
+.cta-actions{display:flex;flex-wrap:wrap;gap:12px}
+footer{background:var(--dark);color:#d1d5db;padding:42px 0 30px;font-size:.9rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,.16);margin-bottom:18px}
+footer h2{color:#fff;font-size:1rem;margin-bottom:10px}
+footer p{margin-bottom:6px}
+footer a{color:#fff}
+.demo-note{font-size:.8rem;color:#cbd5e1;text-align:center;max-width:760px;margin:0 auto}
+.modal-backdrop{position:fixed;inset:0;background:rgba(10,15,25,.72);display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
+.modal-backdrop.open{display:flex}
+.modal{background:#fff;color:var(--ink);width:100%;max-width:520px;border-radius:14px;padding:28px;position:relative;max-height:92vh;overflow-y:auto}
+.modal-close{position:absolute;top:14px;right:14px;background:#f1f5f9;border:1px solid var(--border);width:40px;height:40px;border-radius:50%;font-size:1.15rem;color:var(--ink)}
+.modal h2{font-size:1.35rem;margin-bottom:6px;padding-right:44px}
+.modal .sub{color:var(--muted);font-size:.92rem;margin-bottom:18px}
+.form-grid{display:grid;gap:14px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:.85rem;font-weight:700;margin-bottom:5px}
+input,select{width:100%;padding:11px 12px;border:1px solid #94a3b8;border-radius:8px;font-family:inherit;font-size:1rem;background:#fff;color:var(--ink)}
+.success-box{display:none;background:#fffbeb;border:1px solid #f59e0b;border-radius:10px;padding:18px;color:#451a03}
+.success-box.show{display:block}
+.success-box h3{margin-bottom:6px}
+.sticky-bar{display:none}
+@media (max-width:900px){nav{display:none}.hero-grid,.cards,.cards.two,.steps,.footer-grid{grid-template-columns:1fr}.trust-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.phone-link{display:none}.form-row{grid-template-columns:1fr}.cta-band{padding:28px}body{padding-bottom:68px}.sticky-bar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--dark);padding:10px 12px;gap:10px}.sticky-bar .btn{width:100%}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header>
+  <div class="container nav-wrap">
+    <a href="#top" class="brand">
+      <span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11L12 3l9 8"/><path d="M5 10v10h14V10"/></svg></span>
+      <span>MERIDIAN ROOFING &amp; EXTERIORS<span class="brand-sub">Meridian, ID • Treasure Valley</span></span>
+    </a>
+    <nav aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#proof">Proof</a>
+      <a href="#service-area">Service Area</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="phone-link" href="tel:+12085054449">(208) 505-4449</a>
+      <button type="button" class="btn btn-primary" data-open-modal>Get an Estimate</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">★ 5.0 on Google (26 Reviews) • Based in Meridian</span>
+        <h1>Roof Replacement, Repair &amp; Exterior Work for Treasure Valley Homes</h1>
+        <p>Based in Meridian and serving the Treasure Valley, Meridian Roofing &amp; Exteriors handles roof replacement, storm and hail damage, roof repair, gutters, siding, windows, and insurance claims.</p>
+        <div class="hero-cta">
+          <button type="button" class="btn btn-primary" data-open-modal>Get an Estimate</button>
+          <a class="btn btn-outline-light" href="tel:+12085054449">Call (208) 505-4449</a>
+        </div>
+        <p class="hero-proof">5.0 ★ 26 Google Reviews • Meridian Based in 83646</p>
+      </div>
+      <aside class="hero-card" aria-label="Verified Business Profile">
+        <h2>Verified Business Profile</h2>
+        <ul class="credential-list">
+<li><span class="cred-label">Google Rating</span><span class="cred-val">5.0 ★ (26 Reviews)</span></li>
+<li><span class="cred-label">Based In</span><span class="cred-val">Meridian, ID 83646</span></li>
+<li><span class="cred-label">Service Area</span><span class="cred-val">Treasure Valley</span></li>
+<li><span class="cred-label">Phone</span><span class="cred-val">(208) 505-4449</span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+  <div class="trust-strip">
+    <div class="container trust-grid">
+<div class="trust-item"><strong>5.0 ★</strong><span>26 Google Reviews</span></div>
+<div class="trust-item"><strong>Meridian</strong><span>Based in 83646</span></div>
+<div class="trust-item"><strong>10 Cities</strong><span>Treasure Valley Coverage</span></div>
+<div class="trust-item"><strong>7 Days</strong><span>Open 7 AM – 11 PM</span></div>
+    </div>
+  </div>
+  <section id="services">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">Our Services</div>
+        <h2>Roofing &amp; Exterior Services Under One Crew</h2>
+        <p>From full roof replacement to storm damage, gutters, siding, and windows, one local crew handles the exterior of your home.</p>
+      </div>
+      <div class="cards">
+<article class="card"><h3>Roof Replacement</h3><p>Full tear-off and replacement with premium shingles from GAF, Owens Corning, or CertainTeed, installed to code.</p></article>
+<article class="card"><h3>Storm &amp; Hail Damage</h3><p>Damage assessment and insurance claim support, with replacement scoped to what is actually needed.</p></article>
+<article class="card"><h3>Roof Repair</h3><p>Leaks, lifted flashing, and cracked ridge caps repaired before small problems become expensive ones.</p></article>
+<article class="card"><h3>Gutters</h3><p>Seamless aluminum gutters in custom lengths, with gutter guards available and colors matched to your fascia.</p></article>
+<article class="card"><h3>Siding</h3><p>James Hardie fiber cement and LP SmartSide siding installed by certified crews.</p></article>
+<article class="card"><h3>Windows &amp; Insurance Claims</h3><p>Energy-efficient window replacements, plus help documenting damage and working through the adjuster process.</p></article>
+      </div>
+    </div>
+  </section>
+  <section id="proof" class="alt">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">Verified Public Profile</div>
+        <h2>5.0 Stars Across 26 Google Reviews</h2>
+        <p>Public listings show a 5.0 Google rating across 26 reviews for Meridian Roofing &amp; Exteriors, based at 51 E Blue Heron Ln in Meridian.</p>
+      </div>
+      <div class="cards">
+<article class="card"><span class="badge">Google</span><h3>5.0 ★ Rating</h3><p>Rated 5.0 from 26 Google reviews in public listings.</p><div class="card-meta">Meridian, ID</div></article>
+<article class="card"><span class="badge">Local</span><h3>Based in Meridian</h3><p>Listed at 51 E Blue Heron Ln, Meridian, ID 83646, serving the Treasure Valley.</p><div class="card-meta">83646</div></article>
+<article class="card"><span class="badge">Coverage</span><h3>10 Treasure Valley Cities</h3><p>Meridian, Boise, Nampa, Caldwell, Eagle, Star, Kuna, Middleton, Garden City, and Parma.</p><div class="card-meta">Treasure Valley</div></article>
+      </div>
+    </div>
+  </section>
+  <section aria-labelledby="process-heading">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">How It Works</div>
+        <h2 id="process-heading">Getting Started Is Simple</h2>
+      </div>
+      <ol class="steps">
+        <li><span class="step-num" aria-hidden="true">1</span><h3>Call or Request an Estimate</h3><p>Call <a href="tel:+12085054449">(208) 505-4449</a> and describe your roof and what you need.</p></li>
+        <li><span class="step-num" aria-hidden="true">2</span><h3>Inspection and Estimate</h3><p>Meridian Roofing &amp; Exteriors looks at the roof and talks through the options and estimate with you.</p></li>
+        <li><span class="step-num" aria-hidden="true">3</span><h3>Work Gets Scheduled</h3><p>Once you approve the plan, the work is scheduled and completed.</p></li>
+      </ol>
+    </div>
+  </section>
+  <section id="service-area" class="alt">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">Service Area</div>
+        <h2>Serving Meridian &amp; the Treasure Valley</h2>
+        <p>Based in Meridian, serving Boise, Nampa, Caldwell, Eagle, Star, Kuna, Middleton, Garden City, and Parma.</p>
+      </div>
+      <ul class="area-list">
+<li>Meridian</li>
+<li>Boise</li>
+<li>Nampa</li>
+<li>Caldwell</li>
+<li>Eagle</li>
+<li>Star</li>
+<li>Kuna</li>
+<li>Middleton</li>
+<li>Garden City</li>
+<li>Parma</li>
+      </ul>
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2>Need a Roof Estimate in the Treasure Valley?</h2>
+          <p>Call Meridian Roofing &amp; Exteriors to talk through your roof, storm damage, gutters, siding, or windows.</p>
+        </div>
+        <div class="cta-actions">
+          <button type="button" class="btn btn-primary" data-open-modal>Get an Estimate</button>
+          <a class="btn btn-outline-light" href="tel:+12085054449">Call (208) 505-4449</a>
+          <a class="btn btn-outline-light" href="mailto:meridianroofingandexteriors@outlook.com">Email meridianroofingandexteriors@outlook.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h2>Meridian Roofing &amp; Exteriors</h2>
+<p>51 E Blue Heron Ln, Meridian, ID 83646</p>
+<p>5.0 ★ Google Rating (26 Reviews)</p>
+<p>Roofing • Gutters • Siding • Windows</p>
+      </div>
+      <div>
+        <h2>Service Area</h2>
+        <p>Based in Meridian, serving Boise, Nampa, Caldwell, Eagle, Star, Kuna, Middleton, Garden City, and Parma.</p>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <p>Phone: <a href="tel:+12085054449">(208) 505-4449</a></p><p>Email: <a href="mailto:meridianroofingandexteriors@outlook.com">meridianroofingandexteriors@outlook.com</a></p>
+      </div>
+    </div>
+    <p class="demo-note">Concept demo website built for Meridian Roofing &amp; Exteriors using publicly verified details. This is a design concept, not the business's official website, and it does not imply affiliation with or endorsement by Meridian Roofing &amp; Exteriors.</p>
+  </div>
+</footer>
+<div class="sticky-bar" aria-label="Quick contact">
+  <a class="btn btn-outline-light" href="tel:+12085054449">Call (208) 505-4449</a>
+  <button type="button" class="btn btn-primary" data-open-modal>Get an Estimate</button>
+</div>
+<div class="modal-backdrop" id="estimate-modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="estimate-heading">
+    <button type="button" class="modal-close" aria-label="Close estimate form">&times;</button>
+    <h2 id="estimate-heading">Request an Estimate</h2>
+    <p class="sub">This is a concept demo form and does not send anything to Meridian Roofing &amp; Exteriors. To reach the business, call <a href="tel:+12085054449">(208) 505-4449</a>.</p>
+    <form id="estimate-form" class="form-grid">
+      <div class="form-row">
+        <div>
+          <label for="field-name">Your Name</label>
+          <input id="field-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div>
+          <label for="field-phone">Phone Number</label>
+          <input id="field-phone" name="phone" type="tel" autocomplete="tel" required>
+        </div>
+      </div>
+      <div>
+        <label for="field-email">Email</label>
+        <input id="field-email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div>
+        <label for="field-service">Service Needed</label>
+        <select id="field-service" name="service" required>
+          <option value="">Choose a service</option>
+<option value="Roof Replacement">Roof Replacement</option>
+<option value="Storm &amp; Hail Damage">Storm &amp; Hail Damage</option>
+<option value="Roof Repair">Roof Repair</option>
+<option value="Gutters">Gutters</option>
+<option value="Siding">Siding</option>
+<option value="Windows">Windows</option>
+<option value="Insurance Claim">Insurance Claim</option>
+<option value="Other">Other</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary">Request Estimate</button>
+      <div class="success-box" id="demo-success" role="status">
+        <h3>This is a concept demo</h3>
+        <p>Nothing was sent to Meridian Roofing &amp; Exteriors. This form shows how lead capture would work on the finished site. To contact Meridian Roofing &amp; Exteriors today, call <a href="tel:+12085054449">(208) 505-4449</a>.</p>
+      </div>
+    </form>
+  </div>
+</div>
+<script>
+(function(){
+  var backdrop=document.getElementById('estimate-modal');
+  var dialog=backdrop.querySelector('.modal');
+  var lastOpener=null;
+  function openModal(opener){
+    lastOpener=opener||null;
+    backdrop.classList.add('open');
+    var first=dialog.querySelector('input,select,button.modal-close');
+    if(first){first.focus();}
+  }
+  function closeModal(){
+    backdrop.classList.remove('open');
+    if(lastOpener){lastOpener.focus();}
+  }
+  document.querySelectorAll('[data-open-modal]').forEach(function(btn){
+    btn.addEventListener('click',function(){openModal(btn);});
+  });
+  dialog.querySelector('.modal-close').addEventListener('click',closeModal);
+  backdrop.addEventListener('click',function(e){if(e.target===backdrop){closeModal();}});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&backdrop.classList.contains('open')){closeModal();}
+    if(e.key==='Tab'&&backdrop.classList.contains('open')){
+      var focusable=dialog.querySelectorAll('button,input,select,a[href]');
+      var list=Array.prototype.filter.call(focusable,function(el){return !el.disabled&&el.offsetParent!==null;});
+      if(!list.length){return;}
+      var first=list[0],last=list[list.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    }
+  });
+  document.getElementById('estimate-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var box=document.getElementById('demo-success');
+    box.classList.add('show');
+    box.setAttribute('tabindex','-1');
+    box.focus();
+  });
+})();
+</script>
+</body>
+</html>
